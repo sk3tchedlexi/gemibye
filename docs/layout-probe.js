@@ -1,9 +1,9 @@
-// DeGemini 2.3.0 layout probe. Paste into the browser console on a Google page.
+// GemiBye 2.3.0 layout probe. Paste into the browser console on a Google page.
 // Changes nothing; prints a report with no URLs, search terms or result text.
 /*
- * DeGemini rule catalogue.
+ * GemiBye rule catalogue.
  *
- * Every Gemini / AI feature DeGemini knows about lives here, so supporting a
+ * Every Gemini / AI feature GemiBye knows about lives here, so supporting a
  * new piece of Google UI is usually a one-line change. Each rule has:
  *
  *   id         stable key used in settings (never rename once shipped)
@@ -418,24 +418,24 @@
   }
 
   const api = { RULES, APPS, DEFAULT_SETTINGS, withDefaults, AI_OVERVIEW, AI_MODE, namesRegex };
-  root.DeGeminiRules = api;
+  root.GemiByeRules = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /*
- * DeGemini engine. Pure DOM code with no extension APIs, so it runs the
+ * GemiBye engine. Pure DOM code with no extension APIs, so it runs the
  * same in the browser and in the jsdom unit tests.
  */
 (function (root) {
   'use strict';
 
   const Rules =
-    root.DeGeminiRules || (typeof require === 'function' ? require('./rules.js') : null);
+    root.GemiByeRules || (typeof require === 'function' ? require('./rules.js') : null);
 
-  const ON_CLASS = 'degemini-on';
-  const ATTR = 'data-degemini';          // "hidden" | "sep"
-  const RULE_ATTR = 'data-degemini-rule'; // which rule hid it
-  const STYLE_ID = 'degemini-style';
+  const ON_CLASS = 'gemibye-on';
+  const ATTR = 'data-gemibye';          // "hidden" | "sep"
+  const RULE_ATTR = 'data-gemibye-rule'; // which rule hid it
+  const STYLE_ID = 'gemibye-style';
 
   // Controls whose label we inspect.
   const CONTROLS = [
@@ -918,18 +918,18 @@
     CONTROLS, USER_CONTENT, HEADING,
     parseCustomSelectors, customLabelRule, ON_CLASS, ATTR, RULE_ATTR,
   };
-  root.DeGemini = api;
+  root.GemiBye = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 // Layout report for a Google page, appended to rules.js + core.js by
 // scripts/build.mjs to make docs/layout-probe.js. Paste that file into the
 // browser console on a Google page. It changes nothing on the page and prints
-// a short JSON report: page structure and what DeGemini would hide. It never
+// a short JSON report: page structure and what GemiBye would hide. It never
 // includes URLs, search terms, result text or anything you typed.
 (function () {
-  const Rules = globalThis.DeGeminiRules;
-  const Core = globalThis.DeGemini;
+  const Rules = globalThis.GemiByeRules;
+  const Core = globalThis.GemiBye;
   const doc = document;
   const app = Core.detectApp(location.href);
   const rules = Core.activeRules(Rules.withDefaults(null), app);
@@ -944,7 +944,7 @@
   const path = (e, stop) => { const out = []; for (let n = e; n && n !== stop && n !== doc.body; n = n.parentElement) out.push(tag(n)); return out.reverse(); };
 
   const report = {
-    degemini: '2.3.0',
+    gemibye: '2.3.0',
     app,
     lang: doc.documentElement.lang,
     width: innerWidth,
@@ -990,7 +990,7 @@
   const hints = new Set();
   for (const el of doc.querySelectorAll(Core.CONTROLS + ',' + Core.HEADING)) {
     // Only what is actually on screen: hidden or collapsed UI isn't a miss.
-    if (!vis(el) || el.closest(Core.USER_CONTENT) || el.closest('[data-degemini]')) continue;
+    if (!vis(el) || el.closest(Core.USER_CONTENT) || el.closest('[data-gemibye]')) continue;
     const t = Core.norm(el.getAttribute('aria-label') || el.textContent);
     if (t.length <= 40 && AIish.test(t)) hints.add(t + ' ← ' + tag(el));
     if (hints.size >= 15) break;
@@ -999,7 +999,7 @@
 
   const json = JSON.stringify(report, null, 1);
   try { if (typeof copy === 'function') copy(json); } catch (_) {}
-  console.log('%cDeGemini layout report (copied to clipboard if your browser allows):', 'font-weight:bold');
+  console.log('%cGemiBye layout report (copied to clipboard if your browser allows):', 'font-weight:bold');
   console.log(json);
   return report;
 })();

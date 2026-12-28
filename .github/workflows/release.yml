@@ -58,7 +58,7 @@ jobs:
         run: |
           npx --yes web-ext@8 sign --source-dir dist/firefox --channel unlisted \
             --api-key "$AMO_JWT_ISSUER" --api-secret "$AMO_JWT_SECRET" --artifacts-dir dist/signed
-          mv dist/signed/*.xpi "dist/degemini-${GITHUB_REF_NAME#v}-firefox.xpi"
+          mv dist/signed/*.xpi "dist/gemibye-${GITHUB_REF_NAME#v}-firefox.xpi"
       - uses: softprops/action-gh-release@v2
         with:
           files: |

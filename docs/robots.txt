@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://doesthings.github.io/degemini/sitemap.xml
+Sitemap: https://sk3tchedlexi.github.io/gemibye/sitemap.xml

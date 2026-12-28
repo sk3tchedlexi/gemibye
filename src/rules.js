@@ -1,7 +1,7 @@
 /*
- * DeGemini rule catalogue.
+ * GemiBye rule catalogue.
  *
- * Every Gemini / AI feature DeGemini knows about lives here, so supporting a
+ * Every Gemini / AI feature GemiBye knows about lives here, so supporting a
  * new piece of Google UI is usually a one-line change. Each rule has:
  *
  *   id         stable key used in settings (never rename once shipped)
@@ -416,6 +416,6 @@
   }
 
   const api = { RULES, APPS, DEFAULT_SETTINGS, withDefaults, AI_OVERVIEW, AI_MODE, namesRegex };
-  root.DeGeminiRules = api;
+  root.GemiByeRules = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

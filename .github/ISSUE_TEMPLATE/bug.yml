@@ -1,5 +1,5 @@
 name: Bug report
-description: DeGemini hid something it shouldn't have, or broke a page.
+description: GemiBye hid something it shouldn't have, or broke a page.
 title: "[Bug] "
 labels: [bug]
 body:
@@ -22,4 +22,4 @@ body:
   - type: input
     id: version
     attributes:
-      label: DeGemini version
+      label: GemiBye version

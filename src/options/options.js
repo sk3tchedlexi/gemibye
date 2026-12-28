@@ -1,4 +1,4 @@
-const { RULES, APPS, DEFAULT_SETTINGS, withDefaults } = globalThis.DeGeminiRules;
+const { RULES, APPS, DEFAULT_SETTINGS, withDefaults } = globalThis.GemiByeRules;
 const $ = (id) => document.getElementById(id);
 let settings;
 
@@ -123,7 +123,7 @@ function debounce(fn, ms) {
   return (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); };
 }
 
-$('enabled').addEventListener('change', (e) => save({ enabled: e.target.checked }, e.target.checked ? 'DeGemini on' : 'DeGemini off'));
+$('enabled').addEventListener('change', (e) => save({ enabled: e.target.checked }, e.target.checked ? 'GemiBye on' : 'GemiBye off'));
 $('mode').addEventListener('change', (e) => save({ mode: e.target.value }));
 $('showBadge').addEventListener('change', (e) => save({ showBadge: e.target.checked }));
 $('all-on').addEventListener('click', () =>
@@ -148,7 +148,7 @@ $('export').addEventListener('click', () => {
   const blob = new Blob([JSON.stringify(settings, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'degemini-settings.json';
+  a.download = 'gemibye-settings.json';
   a.click();
   URL.revokeObjectURL(a.href);
 });
@@ -160,12 +160,12 @@ $('import').addEventListener('change', async (e) => {
     if (!data || typeof data !== 'object') throw new Error('not an object');
     await save(withDefaults(data), 'Settings imported');
   } catch (err) {
-    toast('That file is not a DeGemini settings file');
+    toast('That file is not a GemiBye settings file');
   }
   e.target.value = '';
 });
 $('reset').addEventListener('click', () => {
-  if (confirm('Reset all DeGemini settings to their defaults?')) save(DEFAULT_SETTINGS, 'Defaults restored');
+  if (confirm('Reset all GemiBye settings to their defaults?')) save(DEFAULT_SETTINGS, 'Defaults restored');
 });
 
 chrome.storage.onChanged.addListener(async (_c, area) => {

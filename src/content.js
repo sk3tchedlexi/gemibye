@@ -1,16 +1,16 @@
 /*
- * DeGemini content script: wires the engine (core.js) to extension storage,
+ * GemiBye content script: wires the engine (core.js) to extension storage,
  * the toolbar badge and the popup.
  */
 (() => {
   'use strict';
-  const { createEngine, detectApp } = globalThis.DeGemini;
-  const { withDefaults } = globalThis.DeGeminiRules;
+  const { createEngine, detectApp } = globalThis.GemiBye;
+  const { withDefaults } = globalThis.GemiByeRules;
 
   // Only run on supported Google apps.
   const app = detectApp(location.href);
   if (!app) return;
-  // DeGemini also runs inside frames (some Google UI lives in iframes), but
+  // GemiBye also runs inside frames (some Google UI lives in iframes), but
   // only the top page reports to the badge and answers the popup.
   const isTop = window === window.top;
 
@@ -32,7 +32,7 @@
     onChange(status) {
       if (!isTop) return;
       try {
-        chrome.runtime.sendMessage({ type: 'degemini:status', status }).catch(() => {});
+        chrome.runtime.sendMessage({ type: 'gemibye:status', status }).catch(() => {});
       } catch (_) { /* extension reloaded; ignore */ }
     },
   });
@@ -54,8 +54,8 @@
 
   chrome.runtime.onMessage.addListener((msg, _sender, reply) => {
     if (!msg || typeof msg.type !== 'string') return;
-    if (msg.type === 'degemini:get-status' && isTop) reply(engine.status());
-    if (msg.type === 'degemini:peek') {
+    if (msg.type === 'gemibye:get-status' && isTop) reply(engine.status());
+    if (msg.type === 'gemibye:peek') {
       // Frames follow the top page's peek state, so the whole tab peeks together.
       engine.setPeek(msg.value === undefined ? !engine.isPeeking() : msg.value);
       if (isTop) reply(engine.status());

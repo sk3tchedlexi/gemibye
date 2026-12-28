@@ -1,17 +1,17 @@
 /*
- * DeGemini engine. Pure DOM code with no extension APIs, so it runs the
+ * GemiBye engine. Pure DOM code with no extension APIs, so it runs the
  * same in the browser and in the jsdom unit tests.
  */
 (function (root) {
   'use strict';
 
   const Rules =
-    root.DeGeminiRules || (typeof require === 'function' ? require('./rules.js') : null);
+    root.GemiByeRules || (typeof require === 'function' ? require('./rules.js') : null);
 
-  const ON_CLASS = 'degemini-on';
-  const ATTR = 'data-degemini';          // "hidden" | "sep"
-  const RULE_ATTR = 'data-degemini-rule'; // which rule hid it
-  const STYLE_ID = 'degemini-style';
+  const ON_CLASS = 'gemibye-on';
+  const ATTR = 'data-gemibye';          // "hidden" | "sep"
+  const RULE_ATTR = 'data-gemibye-rule'; // which rule hid it
+  const STYLE_ID = 'gemibye-style';
 
   // Controls whose label we inspect.
   const CONTROLS = [
@@ -494,6 +494,6 @@
     CONTROLS, USER_CONTENT, HEADING,
     parseCustomSelectors, customLabelRule, ON_CLASS, ATTR, RULE_ATTR,
   };
-  root.DeGemini = api;
+  root.GemiBye = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

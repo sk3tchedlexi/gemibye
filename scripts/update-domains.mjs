@@ -1,4 +1,4 @@
-// Refresh the Google Search domains DeGemini runs on from Google's own list
+// Refresh the Google Search domains GemiBye runs on from Google's own list
 // (https://www.google.com/supported_domains) and write them into
 // src/manifest.json. Run with: npm run domains
 import { readFileSync, writeFileSync } from 'node:fs';

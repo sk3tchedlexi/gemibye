@@ -1,4 +1,4 @@
-const { RULES, APPS, withDefaults } = globalThis.DeGeminiRules;
+const { RULES, APPS, withDefaults } = globalThis.GemiByeRules;
 const $ = (id) => document.getElementById(id);
 
 const ruleTitle = (id) =>
@@ -14,7 +14,7 @@ async function load() {
   [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   let status = null;
   try {
-    status = tab && (await chrome.tabs.sendMessage(tab.id, { type: 'degemini:get-status' }));
+    status = tab && (await chrome.tabs.sendMessage(tab.id, { type: 'gemibye:get-status' }));
   } catch (_) { /* not a supported page */ }
   render(status);
 }
@@ -27,7 +27,7 @@ function render(status) {
   $('peek').hidden = !status || !settings.enabled;
 
   if (!status) {
-    headline.textContent = 'Open Google Search, Gmail, Docs, Sheets, Slides or Drive to see what DeGemini hides.';
+    headline.textContent = 'Open Google Search, Gmail, Docs, Sheets, Slides or Drive to see what GemiBye hides.';
     headline.classList.add('muted');
     return;
   }
@@ -37,11 +37,11 @@ function render(status) {
   $('peek').textContent = status.peeking ? 'Hide Gemini again' : 'Peek at Gemini';
 
   if (!settings.enabled) {
-    headline.textContent = 'DeGemini is turned off.';
+    headline.textContent = 'GemiBye is turned off.';
   } else if (status.peeking) {
     headline.textContent = 'Peeking: Gemini is visible on this tab until you reload or press Hide again.';
   } else if (!status.active) {
-    headline.textContent = `DeGemini is off for ${appTitle(status.app)}.`;
+    headline.textContent = `GemiBye is off for ${appTitle(status.app)}.`;
   } else if (!status.hidden.length) {
     headline.textContent = 'No Gemini found on this page yet. 🎉';
   } else {
@@ -65,14 +65,14 @@ $('enabled').addEventListener('change', async (e) => {
 });
 
 $('app-enabled').addEventListener('change', async (e) => {
-  const status = await chrome.tabs.sendMessage(tab.id, { type: 'degemini:get-status' });
+  const status = await chrome.tabs.sendMessage(tab.id, { type: 'gemibye:get-status' });
   const apps = { ...settings.apps, [status.app]: e.target.checked };
   await chrome.storage.sync.set({ apps });
   setTimeout(load, 150);
 });
 
 $('peek').addEventListener('click', async () => {
-  const status = await chrome.tabs.sendMessage(tab.id, { type: 'degemini:peek' });
+  const status = await chrome.tabs.sendMessage(tab.id, { type: 'gemibye:peek' });
   render(status);
 });
 

@@ -1,4 +1,4 @@
-name: Gemini / AI UI that DeGemini missed
+name: Gemini / AI UI that GemiBye missed
 description: Still seeing a Gemini button, panel or AI Overview? Tell us where.
 title: "[Missed] "
 labels: [missed-ui]
@@ -42,7 +42,7 @@ body:
     attributes:
       label: Layout report (most helpful)
       description: |
-        Google shows different people different page designs, so this tells us what yours looks like. On the page with the leftover AI, press F12 (or Ctrl+Shift+J / Cmd+Option+J) to open the Console, paste everything from https://doesthings.github.io/degemini/layout-probe.js and press Enter. The report is copied to your clipboard; paste it here. It contains no URLs, search terms or result text, but feel free to read it first.
+        Google shows different people different page designs, so this tells us what yours looks like. On the page with the leftover AI, press F12 (or Ctrl+Shift+J / Cmd+Option+J) to open the Console, paste everything from https://sk3tchedlexi.github.io/gemibye/layout-probe.js and press Enter. The report is copied to your clipboard; paste it here. It contains no URLs, search terms or result text, but feel free to read it first.
       render: json
   - type: textarea
     id: html
@@ -53,5 +53,5 @@ body:
   - type: input
     id: version
     attributes:
-      label: DeGemini version
-      description: Shown at the top of the DeGemini settings page.
+      label: GemiBye version
+      description: Shown at the top of the GemiBye settings page.

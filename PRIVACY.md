@@ -1,24 +1,24 @@
-# DeGemini privacy policy
+# GemiBye privacy policy
 
 _Last updated: 9 December 2026_
 
-DeGemini is a browser extension that hides Gemini and other AI features on Google websites. It is built to know nothing about you.
+GemiBye is a browser extension that hides Gemini and other AI features on Google websites. It is built to know nothing about you.
 
-## What DeGemini collects
+## What GemiBye collects
 
-Nothing. DeGemini does not collect, store, transmit, sell or share any personal data, browsing history, document contents, email contents or search queries.
+Nothing. GemiBye does not collect, store, transmit, sell or share any personal data, browsing history, document contents, email contents or search queries.
 
-## What DeGemini stores
+## What GemiBye stores
 
-Your DeGemini settings (which apps and features are switched on, and any custom rules you add) are saved with the browser's `storage.sync` API. Chrome or Firefox keeps them in your browser profile and, if you have Chrome Sync or Firefox Sync turned on, syncs them between your own devices. DeGemini's developers never receive them.
+Your GemiBye settings (which apps and features are switched on, and any custom rules you add) are saved with the browser's `storage.sync` API. Chrome or Firefox keeps them in your browser profile and, if you have Chrome Sync or Firefox Sync turned on, syncs them between your own devices. GemiBye's developers never receive them.
 
 ## Network access
 
-DeGemini makes no network requests. It has no servers, analytics, telemetry, crash reporting, ads or remote code.
+GemiBye makes no network requests. It has no servers, analytics, telemetry, crash reporting, ads or remote code.
 
 ## Page access
 
-DeGemini runs on Google Search (all Google country domains), Gmail, Google Docs, Sheets, Slides, Forms, Drive, Calendar, Keep, Chat, Meet, Maps, Photos and YouTube so it can hide AI features there. It reads only the labels and attributes of the page's own buttons, menus and panels to decide what to hide, and it deliberately skips document, spreadsheet, slide, file-list, email and search-result content.
+GemiBye runs on Google Search (all Google country domains), Gmail, Google Docs, Sheets, Slides, Forms, Drive, Calendar, Keep, Chat, Meet, Maps, Photos and YouTube so it can hide AI features there. It reads only the labels and attributes of the page's own buttons, menus and panels to decide what to hide, and it deliberately skips document, spreadsheet, slide, file-list, email and search-result content.
 
 ## Permissions
 
@@ -29,4 +29,4 @@ DeGemini runs on Google Search (all Google country domains), Gmail, Google Docs,
 
 ## Contact
 
-Questions: open an issue at <https://github.com/doesthings/degemini/issues>.
+Questions: open an issue at <https://github.com/sk3tchedlexi/gemibye/issues>.

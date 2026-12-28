@@ -24,11 +24,11 @@ function setup(url, body, settings) {
     const el = $(sel);
     assert.ok(el, `fixture is missing ${sel}`);
     if (el.closest(`[${Core.ATTR}="hidden"]`)) return true;
-    const css = window.document.getElementById('degemini-style').textContent;
+    const css = window.document.getElementById('gemibye-style').textContent;
     return css
       .split('\n')
-      .map((l) => l.replace(/^html\.degemini-on /, '').replace(/ \{.*$/, ''))
-      .filter((s) => !s.startsWith('[data-degemini'))
+      .map((l) => l.replace(/^html\.gemibye-on /, '').replace(/ \{.*$/, ''))
+      .filter((s) => !s.startsWith('[data-gemibye'))
       .some((s) => { try { return !!el.closest(s); } catch (_) { return false; } });
   };
   return { window, engine, changes, $, hidden };
@@ -341,7 +341,7 @@ test('Search: never hides results that merely talk about AI Overviews', () => {
       <div class="r3"><div>AI Overview</div><a href="https://y.com"><h3>Plain text inside a result</h3></a></div>
     </div></div>`);
   for (const r of ['.r1', '.r2', '.r3']) assert.ok(!hidden(r), r);
-  assert.ok(!$('[data-degemini]'), 'nothing marked at all');
+  assert.ok(!$('[data-gemibye]'), 'nothing marked at all');
 });
 
 test('Search: AI Mode is recognised in many languages, but not inside results', () => {
@@ -525,9 +525,9 @@ test('peek shows everything again and back', () => {
 test('highlight mode outlines instead of hiding', () => {
   const s = Rules.withDefaults({ mode: 'highlight' });
   const { window } = setup(DOC, `<button aria-label="Ask Gemini"></button>`, s);
-  const css = window.document.getElementById('degemini-style').textContent;
+  const css = window.document.getElementById('gemibye-style').textContent;
   assert.match(css, /outline: 2px dashed/);
-  assert.match(css, /\[data-degemini="sep"\] \{ display: none/);
+  assert.match(css, /\[data-gemibye="sep"\] \{ display: none/);
 });
 
 test('reacts to UI that appears later (MutationObserver)', async () => {

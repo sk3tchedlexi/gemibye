@@ -1,11 +1,11 @@
 // Layout report for a Google page, appended to rules.js + core.js by
 // scripts/build.mjs to make docs/layout-probe.js. Paste that file into the
 // browser console on a Google page. It changes nothing on the page and prints
-// a short JSON report: page structure and what DeGemini would hide. It never
+// a short JSON report: page structure and what GemiBye would hide. It never
 // includes URLs, search terms, result text or anything you typed.
 (function () {
-  const Rules = globalThis.DeGeminiRules;
-  const Core = globalThis.DeGemini;
+  const Rules = globalThis.GemiByeRules;
+  const Core = globalThis.GemiBye;
   const doc = document;
   const app = Core.detectApp(location.href);
   const rules = Core.activeRules(Rules.withDefaults(null), app);
@@ -20,7 +20,7 @@
   const path = (e, stop) => { const out = []; for (let n = e; n && n !== stop && n !== doc.body; n = n.parentElement) out.push(tag(n)); return out.reverse(); };
 
   const report = {
-    degemini: '__VERSION__',
+    gemibye: '__VERSION__',
     app,
     lang: doc.documentElement.lang,
     width: innerWidth,
@@ -66,7 +66,7 @@
   const hints = new Set();
   for (const el of doc.querySelectorAll(Core.CONTROLS + ',' + Core.HEADING)) {
     // Only what is actually on screen: hidden or collapsed UI isn't a miss.
-    if (!vis(el) || el.closest(Core.USER_CONTENT) || el.closest('[data-degemini]')) continue;
+    if (!vis(el) || el.closest(Core.USER_CONTENT) || el.closest('[data-gemibye]')) continue;
     const t = Core.norm(el.getAttribute('aria-label') || el.textContent);
     if (t.length <= 40 && AIish.test(t)) hints.add(t + ' ← ' + tag(el));
     if (hints.size >= 15) break;
@@ -75,7 +75,7 @@
 
   const json = JSON.stringify(report, null, 1);
   try { if (typeof copy === 'function') copy(json); } catch (_) {}
-  console.log('%cDeGemini layout report (copied to clipboard if your browser allows):', 'font-weight:bold');
+  console.log('%cGemiBye layout report (copied to clipboard if your browser allows):', 'font-weight:bold');
   console.log(json);
   return report;
 })();

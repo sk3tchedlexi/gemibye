@@ -34,22 +34,22 @@ Tested against Google Search designs in English, Dutch, German, French, Japanese
 - AI Overviews are hidden whole (source cards, “Show all”, the “Ask anything” box) even when the CSS marker is missing, and in the mobile/“inside the results” designs.
 - Second AI blocks further down the results (seen in Japanese, German and Hebrew) are hidden too.
 - Hebrew “תקציר מ-AI” heading recognised.
-- New [layout probe](https://doesthings.github.io/degemini/layout-probe.js) for bug reports: paste into the console, get a privacy-safe report of what DeGemini sees.
+- New [layout probe](https://sk3tchedlexi.github.io/gemibye/layout-probe.js) for bug reports: paste into the console, get a privacy-safe report of what GemiBye sees.
 
 ## 2.1.1 — 2026-12-09
 
-- **Sturdier AI Overview removal** ([#2](https://github.com/doesthings/degemini/issues/2)). The overview is now found three independent ways: Google's own overview markers (any language), its heading in ~30 interface languages (tolerant of hyphens, odd spaces and Unicode tricks), and a last-resort text match. It is hidden even when a newer Google layout puts it inside the results list, and the search box, navigation and real results are never touched.
+- **Sturdier AI Overview removal** (#2). The overview is now found three independent ways: Google's own overview markers (any language), its heading in ~30 interface languages (tolerant of hyphens, odd spaces and Unicode tricks), and a last-resort text match. It is hidden even when a newer Google layout puts it inside the results list, and the search box, navigation and real results are never touched.
 - **AI Mode tab hidden in ~30 languages** (“AI-modus”, “KI-Modus”, “Mode IA”, “AI モード”…), including the new button version without a link.
 - “Buy me a coffee” (Ko-fi) link in the popup and settings page.
 
 ## 2.1.0 — 2026-12-09
 
-- **Firefox support** (Firefox 140+). Every release now ships `degemini-<version>-chrome.zip` and `degemini-<version>-firefox.zip`, plus a Mozilla-signed `.xpi` once signing keys are set up.
+- **Firefox support** (Firefox 140+). Every release now ships `gemibye-<version>-chrome.zip` and `gemibye-<version>-firefox.zip`, plus a Mozilla-signed `.xpi` once signing keys are set up.
 - The “Change shortcuts” button opens Firefox's own shortcut settings.
 
 ## 2.0.0 — 2026-12-09
 
-First public release as **DeGemini**.
+First public release as **GemiBye**.
 
 - One extension for all of Google: Search, Gmail, Docs, Sheets, Slides, Drive, Calendar, Keep, Chat and Meet.
 - Google Search: hides AI Overviews (with a multi-language heading fallback) and the AI Mode tab; optional classic Web results (`udm=14`).

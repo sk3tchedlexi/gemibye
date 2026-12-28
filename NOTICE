@@ -1,5 +1,7 @@
-DeGemini
-Copyright (c) 2026 DeGemini contributors. Licensed under the MIT License (see LICENSE).
+GemiBye
+Copyright (c) 2026 DeGemini contributors.
+Copyright (c) 2026 sk3tchedlexi.
+Licensed under the MIT License (see LICENSE).
 
 This project includes selectors adapted from third-party work:
 
@@ -9,7 +11,7 @@ https://github.com/Stevoisiak/Stevos-AI-Blocklist
 
 Selectors marked "[stevo]" in src/rules.js were adapted from this filter list
 (Gemini-related Google and YouTube filters only), verified against live pages
-and rewritten for DeGemini's engine.
+and rewritten for GemiBye's engine.
 
 MIT License
 

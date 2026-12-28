@@ -1,10 +1,10 @@
 /*
- * DeGemini background: toolbar badge, keyboard shortcuts, first-run page.
+ * GemiBye background: toolbar badge, keyboard shortcuts, first-run page.
  * Chrome runs this as a service worker; Firefox loads it as a background
  * script after rules.js (manifest "background.scripts").
  */
 if (typeof importScripts === 'function') importScripts('rules.js');
-const { withDefaults } = globalThis.DeGeminiRules;
+const { withDefaults } = globalThis.GemiByeRules;
 
 const BADGE_COLOR = '#1a73e8';
 const OFF_COLOR = '#80868b';
@@ -33,7 +33,7 @@ async function updateBadge(tabId, status) {
 }
 
 chrome.runtime.onMessage.addListener((msg, sender) => {
-  if (msg && msg.type === 'degemini:status' && sender.tab) {
+  if (msg && msg.type === 'gemibye:status' && sender.tab) {
     updateBadge(sender.tab.id, msg.status);
   }
 });
@@ -54,7 +54,7 @@ chrome.commands.onCommand.addListener(async (command) => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab) return;
     try {
-      const status = await chrome.tabs.sendMessage(tab.id, { type: 'degemini:peek' });
+      const status = await chrome.tabs.sendMessage(tab.id, { type: 'gemibye:peek' });
       updateBadge(tab.id, status);
     } catch (_) { /* not a Google tab */ }
   }

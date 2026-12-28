@@ -1,10 +1,10 @@
-# Contributing to DeGemini
+# Contributing to GemiBye
 
 Thanks for helping keep Google quiet. The most useful contribution is telling us about Gemini UI we miss — Google ships new AI buttons all the time.
 
 ## Reporting missed Gemini UI
 
-Use the [“Gemini / AI UI that DeGemini missed”](https://github.com/doesthings/degemini/issues/new?template=missed-gemini-ui.yml) issue form. The exact button text and your Google interface language help the most. Please crop anything private out of screenshots.
+Use the [“Gemini / AI UI that GemiBye missed”](https://github.com/sk3tchedlexi/gemibye/issues/new?template=missed-gemini-ui.yml) issue form. The exact button text and your Google interface language help the most. Please crop anything private out of screenshots.
 
 ## Adding a rule
 
@@ -30,7 +30,7 @@ Google runs many page designs at once and picks one per browser profile (sign-in
 - **Vary language and region** with `hl` and `gl`: `https://www.google.de/search?q=warum+ist+der+himmel+blau&hl=de&gl=de`.
 - **Signed in vs signed out**: compare your normal profile with a guest/incognito window; they often get different designs.
 - **Phone layout**: DevTools → device toolbar (Ctrl+Shift+M) with a phone preset, then reload, so Google serves the real mobile site.
-- **Run the layout probe**: paste [`layout-probe.js`](https://doesthings.github.io/degemini/layout-probe.js) (built from `src/` by `npm run build`) into the Console. It changes nothing and prints what this version of DeGemini would hide, any AI heading left over, and AI-looking controls no rule covers. Ask reporters for its output instead of raw HTML.
+- **Run the layout probe**: paste [`layout-probe.js`](https://sk3tchedlexi.github.io/gemibye/layout-probe.js) (built from `src/` by `npm run build`) into the Console. It changes nothing and prints what this version of GemiBye would hide, any AI heading left over, and AI-looking controls no rule covers. Ask reporters for its output instead of raw HTML.
 
 Layouts seen so far (December 2026), all covered by tests in `tests/engine.test.js`:
 
@@ -48,7 +48,7 @@ Layouts seen so far (December 2026), all covered by tests in `tests/engine.test.
 npm install
 npm test          # jsdom unit tests
 npm run lint      # syntax-check src/
-npm run build     # dist/degemini-<version>-chrome.zip and -firefox.zip
+npm run build     # dist/gemibye-<version>-chrome.zip and -firefox.zip
 ```
 
 Load `src/` via `chrome://extensions` → **Load unpacked** (Chrome) or `about:debugging` → **Load Temporary Add-on** → `src/manifest.json` (Firefox) to try changes live. `src/manifest.json` carries the keys for both browsers; the build writes a clean manifest for each.
