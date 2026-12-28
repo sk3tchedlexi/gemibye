@@ -61,6 +61,7 @@ function renderFeatures() {
     if (!g.rules.length) continue;
     const h = document.createElement('h3');
     h.textContent = g.title;
+    h.id = `section-features-${g.id}`;
     const card = document.createElement('div');
     card.className = 'card';
     for (const r of g.rules) {
@@ -95,6 +96,15 @@ function renderFeatures() {
       card.append(line);
     }
     box.append(h, card);
+  }
+  // One sidebar link per group. Built once: the set of groups never changes.
+  if (!$('feature-links').childElementCount) {
+    for (const h of box.querySelectorAll('h3')) {
+      const a = document.createElement('a');
+      a.href = `#${h.id}`;
+      a.textContent = h.textContent;
+      $('feature-links').append(a);
+    }
   }
 }
 
@@ -168,6 +178,45 @@ $('reset').addEventListener('click', () => {
   if (confirm('Reset all GemiBye settings to their defaults?')) save(DEFAULT_SETTINGS, 'Defaults restored');
 });
 
+// Sidebar: the links scroll natively; this keeps the current one highlighted.
+const sidebar = document.querySelector('.sidebar');
+// A clicked link stays highlighted until the user scrolls, because the last
+// sections are too short to ever reach the top of the window.
+let picked = null;
+let marked = null;
+
+function markCurrent() {
+  const links = [...sidebar.querySelectorAll('a')];
+  let current = links[0];
+  for (const a of links) {
+    const target = $(a.hash.slice(1));
+    if (target.getBoundingClientRect().top <= parseFloat(getComputedStyle(target).scrollMarginTop) + 12) current = a;
+  }
+  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = links[links.length - 1];
+  current = picked || current;
+  for (const a of links) a.removeAttribute('aria-current');
+  current.setAttribute('aria-current', 'location');
+  // Keep the highlighted link in view when the sidebar itself has to scroll.
+  if (current === marked) return;
+  marked = current;
+  const link = current.getBoundingClientRect();
+  const bar = sidebar.getBoundingClientRect();
+  if (link.left < bar.left || link.right > bar.right) sidebar.scrollLeft += link.left - bar.left - 20;
+  if (link.top < bar.top || link.bottom > bar.bottom) sidebar.scrollTop += link.top - bar.top - 20;
+}
+
+sidebar.addEventListener('click', (e) => {
+  const link = e.target.closest('a');
+  if (link) { picked = link; markCurrent(); }
+});
+for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+  window.addEventListener(type, (e) => {
+    if (!e.target.closest || !e.target.closest('.sidebar')) picked = null;
+  }, { passive: true });
+}
+window.addEventListener('scroll', markCurrent, { passive: true });
+window.addEventListener('resize', markCurrent);
+
 chrome.storage.onChanged.addListener(async (_c, area) => {
   if (area !== 'sync') return;
   settings = withDefaults(await chrome.storage.sync.get(null));
@@ -178,4 +227,8 @@ chrome.storage.onChanged.addListener(async (_c, area) => {
   $('version').textContent = 'v' + chrome.runtime.getManifest().version;
   settings = withDefaults(await chrome.storage.sync.get(null));
   render();
+  // The lists above were empty when the browser first handled a #section URL.
+  const target = location.hash.startsWith('#section-') && $(location.hash.slice(1));
+  if (target) target.scrollIntoView();
+  markCurrent();
 })();

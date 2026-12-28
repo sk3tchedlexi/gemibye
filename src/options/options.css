@@ -1,9 +1,22 @@
-.wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
 .top { position: sticky; top: 0; z-index: 2; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .top .wrap { height: 60px; }
 .brand { font-size: 18px; }
 .master { gap: 10px; font-weight: 600; cursor: pointer; }
-main { padding-bottom: 60px; }
+main { min-width: 0; padding-bottom: 60px; }
+.layout { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 32px; }
+.sidebar { position: sticky; top: 61px; align-self: start; display: flex; flex-direction: column; gap: 2px; padding-top: 24px; max-height: calc(100vh - 61px); overflow-y: auto; }
+.sidebar a { padding: 7px 12px; border-radius: 8px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.sidebar a:hover { background: var(--surface); color: var(--text); }
+.sidebar a[aria-current] { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.sidebar .sub { display: flex; flex-direction: column; gap: 2px; }
+.sidebar .sub a { padding-left: 24px; font-size: 13px; white-space: normal; }
+.sidebar a { flex: none; }
+main section { scroll-margin-top: 76px; }
+main h3 { scroll-margin-top: 72px; }
+/* The Features heading sits in a flex row, so its top margin is inside the section. */
+#section-features { scroll-margin-top: 48px; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .lede { font-size: 16px; color: var(--muted); margin: 24px 0 8px; }
 h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 32px 0 10px; }
 h3 { font-size: 15px; margin: 22px 0 8px; }
@@ -43,6 +56,16 @@ code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; background: va
   background: var(--text); color: var(--bg); padding: 8px 14px; border-radius: 999px; font-size: 13px; transition: .2s;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 720px) {
+  .layout { display: block; }
+  .sidebar { z-index: 1; flex-direction: row; overflow-x: auto; margin: 0 -20px; padding: 8px 20px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .sidebar .sub { flex-direction: row; }
+  .sidebar .sub a { padding-left: 12px; white-space: nowrap; }
+  main section { scroll-margin-top: 124px; }
+  main h3 { scroll-margin-top: 120px; }
+  #section-features { scroll-margin-top: 96px; }
+}
 
 @media (max-width: 560px) {
   .master span:first-child { display: none; }
