@@ -1,6 +1,6 @@
 {
   "name": "gemibye",
-  "version": "2.3.0",
+  "version": "2.3.5",
   "private": true,
   "description": "Browser extension that removes Gemini AI and AI Overviews from Google Search, Gmail, Docs, Sheets, Slides and Drive.",
   "license": "MIT",
