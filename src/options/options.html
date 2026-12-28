@@ -18,15 +18,26 @@
     </div>
   </header>
 
-  <main class="wrap">
+  <div class="wrap layout">
+  <nav class="sidebar" aria-label="Settings sections">
+    <a href="#section-apps">Apps</a>
+    <a href="#section-features">Features</a>
+    <div class="sub" id="feature-links"></div>
+    <a href="#section-display">Display</a>
+    <a href="#section-advanced">Advanced</a>
+    <a href="#section-backup">Backup</a>
+    <a href="#section-about">About</a>
+  </nav>
+
+  <main>
     <p class="lede">Pick exactly which Gemini and AI features to hide. Changes apply instantly to every open Google tab.</p>
 
-    <section>
+    <section id="section-apps">
       <h2>Apps</h2>
       <div class="grid" id="apps"></div>
     </section>
 
-    <section>
+    <section id="section-features">
       <div class="row section-head">
         <h2>Features</h2>
         <div class="row gap">
@@ -37,7 +48,7 @@
       <div id="features"></div>
     </section>
 
-    <section>
+    <section id="section-display">
       <h2>Display</h2>
       <div class="card">
         <label class="row line">
@@ -58,7 +69,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="section-advanced">
       <h2>Advanced</h2>
       <div class="card">
         <label class="block">
@@ -75,7 +86,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="section-backup">
       <h2>Backup</h2>
       <div class="card row wrap-row">
         <span class="muted small">Settings sync across your browser profile. You can also move them by hand.</span>
@@ -87,11 +98,12 @@
       </div>
     </section>
 
-    <section class="about small muted">
+    <section id="section-about" class="about small muted">
       <p><strong>Private by design.</strong> GemiBye runs entirely in your browser. It has no servers, no analytics and no network access. It only changes how Google pages look. It never reads or sends your documents, emails or searches.</p>
       <p>Free and open source · <a href="https://github.com/sk3tchedlexi/gemibye" target="_blank" rel="noopener">GitHub</a> · <a href="https://github.com/sk3tchedlexi/gemibye/issues/new?template=missed-gemini-ui.yml" target="_blank" rel="noopener">Report Gemini UI we missed</a> · <a href="https://ko-fi.com/sk3tched" target="_blank" rel="noopener">Buy me a coffee on Ko-fi</a></p>
     </section>
   </main>
+  </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="../rules.js"></script>
   <script src="options.js"></script>
